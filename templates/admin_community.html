@@ -1,0 +1,265 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Community | BastiHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: Arial, sans-serif;
+            background: #f0fdf4;
+            color: #14532d;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header {
+            background: #14532d;
+            color: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px #0000000d;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 8px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .publish {
+            margin-top: 20px;
+            background: #15803d;
+            color: white;
+        }
+
+        .publish:hover {
+            background: #166534;
+        }
+
+        .post {
+            padding: 20px 0;
+            border-bottom: 1px solid #e2e8f0;
+            overflow-wrap: anywhere;
+        }
+
+        .post img {
+            display: block;
+            width: 100%;
+            max-width: 400px;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .delete {
+            background: #dc2626;
+            color: white;
+        }
+
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .empty {
+            color: #64748b;
+        }
+
+        .back-button,
+        .back-button:link,
+        .back-button:visited,
+        .back-button:active {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 18px;
+            margin-bottom: 24px;
+            background-color: #176b45;
+            color: #ffffff;
+            border: 1px solid #176b45;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(20, 80, 50, 0.12);
+            transition: all 0.25s ease;
+        }
+
+        .back-button:hover {
+            background-color: #105536;
+            color: #ffffff;
+            border-color: #105536;
+            transform: translateX(-3px);
+            box-shadow: 0 6px 16px rgba(23, 107, 69, 0.2);
+        }
+
+        .back-arrow {
+            font-size: 21px;
+            line-height: 1;
+            color: inherit;
+            transition: transform 0.25s ease;
+        }
+
+        .back-button:hover .back-arrow {
+            transform: translateX(-3px);
+        }
+
+        @media (max-width: 600px) {
+            .header, .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header class="header">
+
+        <a href="{{ url_for('admin_dashboard') }}" class="back-button">
+            <span class="back-arrow">←</span>
+            <span>Back to Dashboard</span>
+        </a>
+
+        <h1>🏘️ BastiHub Community</h1>
+        <p>Publish and manage community posts.</p>
+
+        <a href="{{ url_for('admin_dashboard') }}">← Admin Dashboard</a>
+        &nbsp; | &nbsp;
+        <a href="{{ url_for('community') }}">View Public Feed →</a>
+    </header>
+
+    <section class="card">
+        <h2>➕ Create Community Post</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('admin_community') }}"
+              enctype="multipart/form-data">
+
+            <label for="title">Post Title</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                maxlength="150"
+                placeholder="Enter post title"
+                required
+            >
+
+            <label for="caption">Description</label>
+            <textarea
+                id="caption"
+                name="caption"
+                maxlength="3000"
+                placeholder="Write something for your community..."
+                required
+            ></textarea>
+
+            <label for="photo">Upload Photo (Optional)</label>
+            <input
+                type="file"
+                id="photo"
+                name="photo"
+                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            >
+
+            <button class="publish" type="submit">
+                🚀 Publish Post
+            </button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>📋 Published Posts</h2>
+
+        {% if posts %}
+            {% for post in posts %}
+                <article class="post">
+                    <h3>{{ post['title'] }}</h3>
+                    <p>{{ post['caption'] }}</p>
+
+                    {% if post['image'] %}
+                        <img
+                            src="{{ url_for('static', filename=post['image']) }}"
+                            alt="Community post image"
+                        >
+                    {% endif %}
+
+                    <small>Published: {{ post['created_at'] }}</small>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('delete_community_post', post_id=post['id']) }}"
+                        onsubmit="return confirm('Are you sure you want to delete this post?');"
+                    >
+                        <button class="delete" type="submit">
+                            Delete Post
+                        </button>
+                    </form>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p class="empty">No posts published yet.</p>
+        {% endif %}
+    </section>
+
+</div>
+</body>
+</html>

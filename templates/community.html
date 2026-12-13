@@ -1,0 +1,817 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community | BastiHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f4;
+            color: #183b29;
+        }
+
+        header {
+            background: #103c29;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        header a:hover {
+            color: #a8e6bd;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #145b38, #20854c);
+            color: white;
+            padding: 55px 7%;
+        }
+
+        .hero h2 {
+            font-size: clamp(30px, 5vw, 43px);
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            line-height: 1.7;
+            max-width: 600px;
+            color: #e0f2e6;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 20px 60px;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #718077;
+            font-size: 14px;
+        }
+
+.feed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+}
+
+.post {
+    width: 100%;
+    max-width: 700px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #e4ebe5;
+    box-shadow: 0 8px 25px rgba(20, 60, 35, .05);
+    min-width: 0;
+}
+
+        .post {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #e4ebe5;
+            box-shadow: 0 8px 25px rgba(20, 60, 35, .05);
+            min-width: 0;
+        }
+
+        /* POST HEADER: ADMIN PROFILE + TITLE */
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    background: #ffffff;
+}
+
+.admin-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    background: #145b38;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.post-header-info {
+    min-width: 0;
+}
+
+.admin-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: #145b38;
+    margin-bottom: 5px;
+}
+
+.post-header .post-title {
+    font-size: 18px;
+    margin: 0;
+    color: #183b29;
+    overflow-wrap: anywhere;
+}
+
+.post-caption {
+    padding: 16px 20px 20px;
+}
+
+.post-caption p {
+    margin: 0;
+    color: #425448;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid #e4ebe5;
+    color: #145b38;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.post-actions span {
+    font-size: 19px;
+}
+
+        /* IMAGE ZOOM FIX */
+        .post-image-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 240px;
+            padding: 0;
+            border: none;
+            background: #edf2ee;
+            cursor: zoom-in;
+            overflow: hidden;
+        }
+
+        .post-image-button img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform .25s ease;
+        }
+
+        .post-image-button:hover img {
+            transform: scale(1.03);
+        }
+
+        .post-content {
+            padding: 22px;
+        }
+
+        .post h3 {
+            margin: 0 0 12px;
+            font-size: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .post p {
+            color: #5c6d61;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .date {
+            display: block;
+            color: #849188;
+            font-size: 11px;
+            margin-top: 18px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+            background: white;
+            border-radius: 15px;
+            border: 1px solid #e4ebe5;
+        }
+
+        footer {
+            background: #103c29;
+            color: #d5e6db;
+            padding: 24px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* FULL-SCREEN IMAGE PREVIEW */
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(7, 17, 11, .94);
+            align-items: center;
+            justify-content: center;
+            padding: 55px 20px 25px;
+        }
+
+        .image-modal.open {
+            display: flex;
+        }
+
+        .image-modal img {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .image-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 22px;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #103c29;
+            font-size: 29px;
+            cursor: pointer;
+        }
+
+        .image-modal-close:hover {
+            background: #dff5e6;
+        }
+
+        .image-modal-hint {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #d5e6db;
+            font-size: 12px;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        @media (max-width: 500px) {
+            .hero {
+                padding: 38px 22px;
+            }
+
+            main {
+                padding: 25px 15px 40px;
+            }
+
+            .post-image-button {
+                height: 210px;
+            }
+
+            .post-content {
+                padding: 18px;
+            }
+
+            .image-modal {
+                padding: 55px 10px 30px;
+            }
+        }
+
+       /* ==========================================
+   COMMUNITY COMMENTS
+========================================== */
+
+.comments-section {
+    border-top: 1px solid #e4ebe5;
+    padding: 18px 22px 22px;
+}
+
+.comments-section h4 {
+    margin: 0 0 14px;
+    font-size: 16px;
+    color: #183b29;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.comment-form input,
+.comment-form textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d6e1d8;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.comment-form input:focus,
+.comment-form textarea:focus {
+    border-color: #20854c;
+}
+
+.comment-form textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.comment-form button {
+    align-self: flex-start;
+    border: none;
+    border-radius: 8px;
+    background: #145b38;
+    color: white;
+    padding: 10px 16px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.comment-form button:hover {
+    background: #20854c;
+}
+
+.comment-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.comment-status {
+    margin: 8px 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.comment-item {
+    background: #f4f7f4;
+    padding: 11px 12px;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+.comment-author {
+    font-size: 12px;
+    font-weight: bold;
+    color: #145b38;
+    margin-bottom: 5px;
+}
+
+.comment-text {
+    font-size: 13px;
+    color: #425448;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.comment-date {
+    display: block;
+    font-size: 10px;
+    color: #849188;
+    margin-top: 7px;
+}
+
+.no-comments {
+    color: #849188;
+    font-size: 12px;
+}
+
+@media (max-width: 500px) {
+    .comments-section {
+        padding: 16px 18px 20px;
+    }
+} 
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🌿 BastiHub</h1>
+        <a href="{{ url_for('home') }}">← Back to Home</a>
+    </header>
+
+    <section class="hero">
+        <h2>Your Community. Your Voice.</h2>
+        <p>
+            Discover community announcements, important updates,
+            local initiatives and news shared by your community admin.
+        </p>
+    </section>
+
+    <main>
+        <div class="section-heading">
+            <h2>Community Updates</h2>
+            <p>Stay connected with what's happening in your community.</p>
+        </div>
+
+        {% if posts %}
+        <div class="feed">
+            {% for post in posts %}
+<article class="post">
+
+    <!-- ADMIN PROFILE + POST TITLE -->
+    <div class="post-header">
+        <div class="admin-avatar">🌿</div>
+
+        <div class="post-header-info">
+            <div class="admin-name">
+                BastiHub Admin ✓
+            </div>
+
+            <h3 class="post-title">{{ post[1] }}</h3>
+        </div>
+    </div>
+
+    <!-- POST IMAGE -->
+    {% if post[3] %}
+    <button
+        type="button"
+        class="post-image-button"
+        data-image="{{ url_for('static', filename=post[3]) }}"
+        data-alt="{{ post[1] }}"
+        aria-label="View image: {{ post[1] }}"
+    >
+        <img
+            src="{{ url_for('static', filename=post[3]) }}"
+            alt="{{ post[1] }}"
+            loading="lazy"
+        >
+    </button>
+    {% endif %}
+
+    <!-- DESCRIPTION / CAPTION -->
+    <div class="post-caption">
+        <p>{{ post[2] }}</p>
+
+        <span class="date">
+            Posted: {{ post[4] }}
+        </span>
+    </div>
+
+    <!-- COMMENTS ACTION -->
+    <div class="post-actions">
+        <span>💬</span>
+        Comments
+    </div>
+
+    <!-- COMMUNITY COMMENTS -->
+    <section
+        class="comments-section"
+        data-post-id="{{ post[0] }}"
+    >
+        <form class="comment-form">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Your name (optional)"
+                maxlength="40"
+                aria-label="Your name"
+            >
+
+            <textarea
+                name="comment"
+                placeholder="Write a comment..."
+                maxlength="1000"
+                required
+                aria-label="Write a comment"
+            ></textarea>
+
+            <button type="submit">
+                💬 Post Comment
+            </button>
+
+            <p
+                class="comment-status"
+                aria-live="polite"
+            ></p>
+
+        </form>
+
+        <div class="comment-list" aria-live="polite">
+            <p class="no-comments">
+                Loading comments...
+            </p>
+        </div>
+    </section>
+
+</article>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="empty">
+            <h2>🌱 Stay Tuned!</h2>
+            <p>There are no community updates yet. Check back soon.</p>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer>
+        © BastiHub · Connecting Communities
+    </footer>
+
+    <!-- IMAGE PREVIEW MODAL -->
+    <div
+        class="image-modal"
+        id="imageModal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Full-size community image"
+        aria-hidden="true"
+    >
+        <button
+            type="button"
+            class="image-modal-close"
+            id="closeImageModal"
+            aria-label="Close image"
+        >&times;</button>
+
+        <img id="modalImage" src="" alt="">
+
+        <div class="image-modal-hint">
+            Click outside the image or press Esc to close
+        </div>
+    </div>
+
+    <script>
+        const imageModal = document.getElementById("imageModal");
+        const modalImage = document.getElementById("modalImage");
+        const closeImageModal = document.getElementById("closeImageModal");
+
+        function openImage(button) {
+            modalImage.src = button.dataset.image;
+            modalImage.alt = button.dataset.alt || "Community image";
+
+            imageModal.classList.add("open");
+            imageModal.setAttribute("aria-hidden", "false");
+            document.body.classList.add("modal-open");
+
+            closeImageModal.focus();
+        }
+
+        function closeImage() {
+            imageModal.classList.remove("open");
+            imageModal.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("modal-open");
+            modalImage.src = "";
+        }
+
+        document.querySelectorAll(".post-image-button").forEach(button => {
+            button.addEventListener("click", () => openImage(button));
+        });
+
+        closeImageModal.addEventListener("click", closeImage);
+
+        imageModal.addEventListener("click", event => {
+            if (event.target === imageModal) {
+                closeImage();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && imageModal.classList.contains("open")) {
+                closeImage();
+            }
+        });
+
+    </script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sections = document.querySelectorAll(".comments-section");
+
+    sections.forEach(function (section) {
+
+        const postId = section.dataset.postId;
+        const form = section.querySelector(".comment-form");
+        const nameInput = form.querySelector('[name="name"]');
+        const commentInput = form.querySelector('[name="comment"]');
+        const button = form.querySelector('button[type="submit"]');
+        const status = form.querySelector(".comment-status");
+        const list = section.querySelector(".comment-list");
+
+        let loading = false;
+
+        function showStatus(message, success = false) {
+            status.textContent = message;
+            status.style.color = success ? "green" : "red";
+        }
+
+        function createComment(comment) {
+
+            const item = document.createElement("div");
+            item.className = "comment-item";
+
+            const author = document.createElement("div");
+            author.className = "comment-author";
+            author.textContent = comment.name || "Guest";
+
+            const text = document.createElement("div");
+            text.className = "comment-text";
+            text.textContent = comment.comment;
+
+            const date = document.createElement("span");
+            date.className = "comment-date";
+            date.textContent = comment.created_at || "";
+
+            item.appendChild(author);
+            item.appendChild(text);
+            item.appendChild(date);
+
+            return item;
+        }
+
+        async function loadComments() {
+
+            if (loading) return;
+
+            loading = true;
+
+            try {
+
+                const response = await fetch(
+                    `/api/community/${postId}/comments`,
+                    {
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.error || "Unable to load comments."
+                    );
+                }
+
+                list.replaceChildren();
+
+                if (!data.comments || data.comments.length === 0) {
+
+                    const empty = document.createElement("p");
+                    empty.className = "no-comments";
+                    empty.textContent =
+                        "No comments yet. Be the first!";
+
+                    list.appendChild(empty);
+
+                } else {
+
+                    data.comments.forEach(function (comment) {
+                        list.appendChild(createComment(comment));
+                    });
+
+                }
+
+            } catch (error) {
+
+                console.error("Comments loading error:", error);
+
+                const message = document.createElement("p");
+                message.className = "no-comments";
+                message.textContent =
+                    "Unable to load comments. Please refresh the page.";
+
+                list.replaceChildren(message);
+
+            } finally {
+                loading = false;
+            }
+        }
+
+        form.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            const name = nameInput.value.trim() || "Guest";
+            const comment = commentInput.value.trim();
+
+            if (!comment) {
+                showStatus("Please enter a comment.");
+                return;
+            }
+
+            if (name.length > 40 || comment.length > 1000) {
+                showStatus("Name or comment is too long.");
+                return;
+            }
+
+            button.disabled = true;
+            showStatus("Posting...", true);
+
+            try {
+
+                const response = await fetch(
+                    `/api/community/${postId}/comments`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            name: name,
+                            comment: comment
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.error || "Failed to post comment."
+                    );
+                }
+
+                commentInput.value = "";
+
+                showStatus("Comment posted successfully!", true);
+
+                await loadComments();
+
+            } catch (error) {
+
+                console.error("Comment posting error:", error);
+
+                showStatus(error.message || "Something went wrong.");
+
+            } finally {
+                button.disabled = false;
+            }
+
+        });
+
+        // Load comments when the page opens
+        loadComments();
+
+        // Refresh comments every 5 seconds
+        window.setInterval(loadComments, 5000);
+
+    });
+
+});
+</script>
+</body>
+</html>

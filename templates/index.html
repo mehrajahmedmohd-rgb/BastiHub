@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BastiHub | Community Connect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* HERO LAYOUT */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+            padding: 75px 8%;
+            min-height: 440px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 620px;
+        }
+
+        .hero-visual {
+            flex: 0 1 380px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .logo-showcase {
+            position: relative;
+            width: min(340px, 100%);
+            aspect-ratio: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 32px;
+            background: linear-gradient(145deg, #ffffff, #f1f5f2);
+            border: 1px solid #e1e8e2;
+            box-shadow: 0 25px 65px rgba(20, 60, 35, 0.12);
+            overflow: hidden;
+        }
+
+        .logo-showcase::before,
+        .logo-showcase::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(35, 110, 65, 0.13);
+        }
+
+        .logo-showcase::before {
+            width: 270px;
+            height: 270px;
+        }
+
+        .logo-showcase::after {
+            width: 215px;
+            height: 215px;
+        }
+
+        .logo-glow {
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: rgba(44, 130, 75, 0.10);
+            filter: blur(28px);
+        }
+
+        .hero-logo {
+            position: relative;
+            z-index: 1;
+            width: 58%;
+            height: 58%;
+            object-fit: contain;
+            border-radius: 22px;
+            filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.12));
+        }
+
+        .logo-caption {
+            position: absolute;
+            bottom: 25px;
+            z-index: 2;
+            text-align: center;
+            color: #1f5132;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .community-btn,
+        .announcement-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 13px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .community-btn {
+            background: #173f29;
+            color: #ffffff;
+        }
+
+        .announcement-btn {
+            background: #edf5ef;
+            color: #173f29;
+            border: 1px solid #d6e5d9;
+        }
+
+        .community-btn:hover,
+        .announcement-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(20, 60, 35, 0.12);
+        }
+
+        @media (max-width: 800px) {
+            .hero {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 50px 6%;
+                gap: 35px;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-visual {
+                flex: auto;
+            }
+
+            .logo-showcase {
+                width: min(290px, 85%);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons a {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="{{ url_for('home') }}" class="brand">
+            <img
+                src="{{ url_for('static', filename='images/logo.jpeg') }}"
+                alt="BastiHub Logo"
+                class="brand-logo"
+            >
+            <span>BastiHub</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+
+
+
+            <!-- ANNOUNCEMENTS -->
+            <a href="{{ url_for('announcements') }}" class="announcement-btn">
+                Announcements
+            </a>
+
+            <!-- ADMIN LOGIN -->
+            <a href="{{ url_for('admin_login') }}" class="admin-login-btn">
+                Admin Login
+            </a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero">
+
+            <div class="hero-content">
+                <p class="eyebrow">YOUR COMMUNITY, CONNECTED</p>
+
+                <h1>Welcome to <span>BastiHub</span></h1>
+
+                <p class="hero-description">
+                    One platform for community updates, local services,
+                    and making our neighbourhood better together.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="{{ url_for('report') }}" class="primary-btn">
+                        Report a Problem
+                    </a>
+
+                    <a href="#services" class="secondary-btn">
+                        Explore Services
+                    </a>
+
+                    <a href="{{ url_for('community') }}" class="community-btn">
+                        🤝 Visit Community
+                    </a>
+
+                    <a href="{{ url_for('announcements') }}" class="announcement-btn">
+                        📢 Latest Announcements
+                    </a>
+                </div>
+            </div>
+
+            <!-- BASTIHUB LOGO SHOWCASE -->
+            <div class="hero-visual">
+                <div class="logo-showcase">
+                    <div class="logo-glow"></div>
+
+                    <img
+                        src="{{ url_for('static', filename='images/logo.jpeg') }}"
+                        alt="BastiHub Community Logo"
+                        class="hero-logo"
+                    >
+
+                    <div class="logo-caption">OUR COMMUNITY</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="content-section" id="about">
+            <p class="section-label">ABOUT US</p>
+            <h2>Bringing Our Community Together</h2>
+
+            <p>
+                BastiHub helps residents stay connected with local
+                announcements, community services, and problem reporting.
+            </p>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section class="content-section services-section" id="services">
+            <p class="section-label">WHAT WE OFFER</p>
+            <h2>Community Services</h2>
+
+            <div class="service-grid">
+
+                <article class="service-card">
+                    <div class="service-icon">📢</div>
+                    <h3>Community Updates</h3>
+                    <p>Stay informed about local news and announcements.</p>
+
+                    <a href="{{ url_for('announcements') }}">
+                        View announcements →
+                    </a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">📝</div>
+                    <h3>Report a Problem</h3>
+                    <p>Submit local issues so they can be reviewed.</p>
+
+                    <a href="{{ url_for('report') }}">
+                        Submit a complaint →
+                    </a>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h3>Community Support</h3>
+                    <p>Connect with residents and stay involved in your community.</p>
+
+                    <a href="{{ url_for('community') }}">
+                        Visit community →
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="content-section contact-section" id="contact">
+            <p class="section-label">GET INVOLVED</p>
+            <h2>Let's Improve Our Community</h2>
+
+            <p>
+                Together, we can build a more helpful and connected community.
+            </p>
+
+            <a href="{{ url_for('report') }}" class="primary-btn">
+                Report a Problem
+            </a>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 BastiHub. Built for our community.</p>
+    </footer>
+
+</body>
+</html>

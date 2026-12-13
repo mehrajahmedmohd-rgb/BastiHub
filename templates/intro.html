@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BastiHub | Welcome</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/animation.css') }}">
+</head>
+
+<body>
+
+    <div class="intro-screen" id="introScreen">
+
+        <canvas id="particleCanvas"></canvas>
+
+        <div class="intro-content">
+
+            <div class="logo-wrapper">
+                <img
+                    src="{{ url_for('static', filename='images/logo.jpeg') }}"
+                    alt="BastiHub Logo"
+                    class="intro-logo"
+                >
+            </div>
+
+            <h1 class="intro-title">BastiHub</h1>
+
+            <p class="intro-tagline">
+                CONNECTED COMMUNITY, STRONGER TOGETHER
+            </p>
+
+            <div class="loading-container">
+                <div class="loading-bar"></div>
+            </div>
+
+        </div>
+
+        <button id="skipIntro" type="button">
+            SKIP INTRO →
+        </button>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/animation.js') }}"></script>
+
+</body>
+</html>

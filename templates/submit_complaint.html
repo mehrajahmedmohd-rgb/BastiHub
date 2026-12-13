@@ -1,0 +1,200 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report a Problem | BastiHub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7f5;
+            color: #18352b;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #16734a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #687b72;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5e0da;
+            border-radius: 8px;
+            font: inherit;
+            background: #fff;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #b6e5cc;
+            border-color: #16834e;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #16834e;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #10683d;
+        }
+
+        .flash {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #ffeded;
+            color: #a52222;
+        }
+
+        .note {
+            margin-top: 15px;
+            color: #687b72;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 500px) {
+            .form-card {
+                padding: 22px 18px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <a class="back-link" href="/home">← Back to Home</a>
+
+        <section class="form-card">
+            <h1>Report a Problem</h1>
+
+            <p class="subtitle">
+                Help us improve our community. Submit the details below
+                and receive a unique complaint tracking ID.
+            </p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="/report" method="POST"
+                  enctype="multipart/form-data">
+
+                <label for="name">Full Name *</label>
+                <input id="name" name="name" type="text"
+                       maxlength="100" required>
+
+                <label for="phone">Mobile Number *</label>
+                <input id="phone" name="phone" type="tel"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       placeholder="10-digit mobile number"
+                       title="Enter a 10-digit mobile number"
+                       required>
+
+                <label for="category">Complaint Category *</label>
+                <select id="category" name="category" required>
+                    <option value="">Select a category</option>
+                    <option value="Garbage">Garbage Collection</option>
+                    <option value="Drainage">Drainage Problem</option>
+                    <option value="Water Supply">Water Supply</option>
+                    <option value="Electricity">Electricity</option>
+                    <option value="Roads">Road Damage</option>
+                    <option value="Streetlights">Streetlights</option>
+                    <option value="Sanitation">Sanitation</option>
+                    <option value="Other">Other Issues</option>
+                </select>
+
+                <label for="location">Problem Location *</label>
+                <input id="location" name="location" type="text"
+                       maxlength="250"
+                       placeholder="Area, street or nearby landmark"
+                       required>
+
+                <label for="description">Describe the Problem *</label>
+                <textarea id="description" name="description"
+                          maxlength="3000"
+                          placeholder="Explain the issue and where it occurs..."
+                          required></textarea>
+
+                <label for="photo">Upload Photo (Optional)</label>
+                <input id="photo" name="photo" type="file"
+                       accept=".jpg,.jpeg,.png,.webp">
+
+                <button class="submit-btn" type="submit">
+                    Submit Complaint
+                </button>
+
+                <p class="note">
+                    Please provide accurate information. Your contact
+                    details will be stored with your complaint.
+                </p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
+```

@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Submitted | BastiHub</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            background: #f3f7f5;
+            color: #18352b;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            padding: 35px 25px;
+            text-align: center;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.08);
+        }
+
+        .check {
+            font-size: 55px;
+            color: #16834e;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .id-box {
+            margin: 25px 0;
+            padding: 18px;
+            background: #e8f7ee;
+            border: 1px dashed #16834e;
+            border-radius: 10px;
+        }
+
+        .complaint-id {
+            display: block;
+            margin-top: 10px;
+            font-size: 27px;
+            font-weight: bold;
+            color: #126b40;
+            overflow-wrap: anywhere;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 8px 4px;
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: #16834e;
+            color: white;
+            text-decoration: none;
+        }
+
+        .secondary {
+            background: #18352b;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <div class="check">✓</div>
+
+        <h1>Complaint Submitted!</h1>
+
+        <p>Thank you for helping improve your community.</p>
+
+        <div class="id-box">
+            <span>Your Complaint Tracking ID</span>
+            <span class="complaint-id">{{ complaint_id }}</span>
+        </div>
+
+        <p>
+            Save this ID. You will need it to track your complaint later.
+        </p>
+
+        <a class="btn" href="/home">Back to Home</a>
+        <a class="btn secondary" href="/report">Report Another</a>
+    </main>
+</body>
+</html>

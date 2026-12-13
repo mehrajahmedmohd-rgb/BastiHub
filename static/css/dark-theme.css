@@ -1,0 +1,108 @@
+/* DEFAULT: LIGHT MODE */
+:root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-secondary: #f5f5f5;
+    --text: #111111;
+    --muted: #555555;
+    --border: #dddddd;
+    --button-bg: #111111;
+    --button-text: #ffffff;
+}
+
+html[data-theme="dark"] {
+    --bg: #000000;
+    --surface: #111111;
+    --surface-secondary: #1b1b1b;
+    --text: #ffffff;
+    --muted: #cccccc;
+    --border: #333333;
+    --button-bg: #ffffff;
+    --button-text: #000000;
+}
+
+html, body {
+    background: var(--bg) !important;
+    color: var(--text);
+}
+
+header, nav, .navbar, footer {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border-color: var(--border);
+}
+
+main, section, .container, .content,
+.card, .post, .panel, .box,
+.dashboard-card, .stat-card, .empty,
+.post-header, .post-content, .post-caption,
+.comments-section {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+h1, h2, h3, h4, h5, h6, label, strong {
+    color: var(--text);
+}
+
+p, small, .text-muted, .date, .comment-date {
+    color: var(--muted);
+}
+
+a {
+    color: var(--text);
+}
+
+input, textarea, select {
+    background: var(--surface-secondary);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--muted);
+}
+
+button, .btn, .comment-form button {
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+button:hover, .btn:hover {
+    opacity: 0.8;
+}
+
+.comment-item {
+    background: var(--surface-secondary);
+    color: var(--text);
+}
+
+.comment-text, .post-title, .admin-name {
+    color: var(--text);
+}
+
+hr, td, th {
+    border-color: var(--border);
+}
+
+.image-modal {
+    background: rgba(0, 0, 0, 0.96);
+}
+
+.theme-toggle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10000;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--button-bg);
+    color: var(--button-text);
+    font-size: 22px;
+    box-shadow: 0 4px 15px rgba(128, 128, 128, 0.25);
+}

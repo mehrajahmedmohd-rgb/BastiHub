@@ -1,0 +1,345 @@
+/* =================================
+   BASTIHUB INTRO ANIMATION
+   Pure black background + white stars
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #000000;
+}
+
+/* Intro screen */
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    background: #000000;
+
+    opacity: 1;
+    visibility: visible;
+}
+
+/* White stars canvas */
+#particleCanvas {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Hide old colored glow effects */
+.ambient-glow {
+    display: none !important;
+}
+
+/* Main intro content */
+.intro-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 25px;
+
+    text-align: center;
+
+    animation: contentReveal 1.5s ease-out both;
+}
+
+/* Logo wrapper */
+.logo-wrapper {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 190px;
+    height: 190px;
+
+    margin-bottom: 25px;
+
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+/* Green BastiHub logo */
+.logo-wrapper img,
+.intro-logo {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 0;
+
+    filter: drop-shadow(0 0 12px rgba(0, 255, 120, 0.3));
+
+    animation: logoReveal 1.8s ease-out both;
+}
+
+/* Optional decorative ring */
+.logo-ring {
+    position: absolute;
+
+    width: 175px;
+    height: 175px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+
+    animation: ringRotate 10s linear infinite;
+
+    pointer-events: none;
+}
+
+/* BastiHub title */
+.intro-title {
+    margin: 10px 0;
+
+    color: #ffffff;
+
+    font-size: clamp(36px, 6vw, 62px);
+    font-weight: 700;
+    letter-spacing: 4px;
+
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+
+    animation: titleReveal 1.5s ease-out both;
+}
+
+/* Tagline */
+.intro-tagline {
+    margin: 12px 0;
+
+    color: #ffffff;
+
+    font-size: clamp(11px, 2vw, 15px);
+    font-weight: 400;
+    letter-spacing: 3px;
+    line-height: 1.8;
+
+    opacity: 0.8;
+
+    animation: taglineReveal 2s ease-out both;
+}
+
+/* Loading bar wrapper */
+.loading-container {
+    width: 200px;
+    height: 3px;
+
+    margin-top: 35px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+}
+
+/* Loading bar */
+.loading-bar {
+    width: 0%;
+    height: 100%;
+
+    background: #ffffff;
+    border-radius: 10px;
+
+    animation: loadingProgress 6.5s linear forwards;
+}
+
+/* Skip intro button */
+#skipIntro,
+.skip-intro {
+    position: absolute;
+
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 5;
+
+    padding: 10px 18px;
+
+    color: #ffffff;
+    background: transparent;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 25px;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+#skipIntro:hover,
+.skip-intro:hover {
+    color: #000000;
+    background: #ffffff;
+}
+
+/* Exit animation */
+.intro-screen.screenExit {
+    animation: screenExit 1s ease forwards;
+    pointer-events: none;
+}
+
+/* =================================
+   KEYFRAME ANIMATIONS
+================================= */
+
+@keyframes contentReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes logoReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes logoFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        letter-spacing: 12px;
+    }
+
+    to {
+        opacity: 1;
+        letter-spacing: 4px;
+    }
+}
+
+@keyframes taglineReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 0.8;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ringRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loadingProgress {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes screenExit {
+    from {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .logo-wrapper {
+        width: 150px;
+        height: 150px;
+    }
+
+    .logo-ring {
+        width: 140px;
+        height: 140px;
+    }
+
+    .intro-title {
+        letter-spacing: 2px;
+    }
+
+    .intro-tagline {
+        letter-spacing: 1.5px;
+    }
+
+    #skipIntro,
+    .skip-intro {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-content,
+    .logo-wrapper,
+    .intro-logo,
+    .logo-wrapper img {
+        animation: none;
+    }
+}

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#103c29">
+
+    <title>Announcements | BastiHub</title>
+
+    <style>
+        :root {
+            --green: #16834a;
+            --green-dark: #103c29;
+            --green-light: #eaf7ef;
+            --background: #f5f8f6;
+            --text: #193326;
+            --muted: #78877d;
+            --border: #e5ece7;
+            --white: #ffffff;
+            --shadow: 0 8px 28px rgba(16, 60, 41, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* HEADER */
+
+        .site-header {
+            background: var(--green-dark);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .site-header::before {
+            content: "";
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.035);
+            right: -90px;
+            top: -200px;
+        }
+
+        .navbar {
+            max-width: 1180px;
+            margin: auto;
+            padding: 20px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            position: relative;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            text-decoration: none;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: white;
+            color: var(--green-dark);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #d7e9de;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-links .home-link {
+            padding: 9px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 9px;
+        }
+
+        /* HERO */
+
+        .hero {
+            max-width: 1180px;
+            margin: auto;
+            padding: 60px 26px 68px;
+            position: relative;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #b9e6c9;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin: 0 0 14px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 23px;
+            height: 2px;
+            background: #7cdb9f;
+        }
+
+        .hero h1 {
+            margin: 0;
+            max-width: 750px;
+            font-size: clamp(32px, 5vw, 49px);
+            line-height: 1.17;
+            letter-spacing: -1.6px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: #8ee4aa;
+        }
+
+        .hero-description {
+            max-width: 570px;
+            margin: 18px 0 25px;
+            color: #d0e2d7;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 17px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-button.primary {
+            background: white;
+            color: var(--green-dark);
+        }
+
+        .hero-button.secondary {
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 43px 24px 65px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 23px;
+        }
+
+        .section-label {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(23px, 3vw, 29px);
+            line-height: 1.3;
+            letter-spacing: -0.8px;
+            margin: 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 8px 0 0;
+        }
+
+        .updates-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 9px 13px;
+            color: #52665a;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .updates-dot {
+            width: 8px;
+            height: 8px;
+            background: #25a55b;
+            border-radius: 50%;
+        }
+
+        /* ANNOUNCEMENT CARDS */
+
+        .announcement-list {
+            display: flex;
+            flex-direction: column;
+            gap: 19px;
+        }
+
+        .announcement {
+            position: relative;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--green);
+            border-radius: 15px;
+            padding: 25px 27px;
+            box-shadow: var(--shadow);
+            overflow-wrap: anywhere;
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: cardAppear 0.4s ease both;
+        }
+
+        .announcement:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 35px rgba(16, 60, 41, 0.10);
+        }
+
+        .announcement.Important {
+            border-left-color: #e89a18;
+        }
+
+        .announcement.Emergency {
+            border-left-color: #dc3434;
+            background: linear-gradient(135deg, #fff 0%, #fffafa 100%);
+        }
+
+        .announcement-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 11px;
+            border-radius: 7px;
+            background: #e8f6ed;
+            color: #176b3c;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .badge::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: currentColor;
+            border-radius: 50%;
+        }
+
+        .Important .badge {
+            background: #fff3d8;
+            color: #98620a;
+        }
+
+        .Emergency .badge {
+            background: #fee9e9;
+            color: #bd2525;
+        }
+
+        .published-label {
+            color: #8a978e;
+            font-size: 11px;
+        }
+
+        .announcement h3 {
+            color: #173d29;
+            font-size: clamp(18px, 2.5vw, 22px);
+            line-height: 1.45;
+            letter-spacing: -0.4px;
+            margin: 0 0 11px;
+        }
+
+        .announcement-message {
+            color: #5b6b60;
+            font-size: 14px;
+            line-height: 1.95;
+            margin: 0;
+            white-space: pre-line;
+        }
+
+        .announcement-footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 21px;
+            padding-top: 15px;
+            border-top: 1px solid #edf1ee;
+            color: #829087;
+            font-size: 11px;
+        }
+
+        .footer-icon {
+            display: grid;
+            place-items: center;
+            width: 27px;
+            height: 27px;
+            border-radius: 8px;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: 13px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            text-align: center;
+            padding: 65px 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: var(--shadow);
+        }
+
+        .empty-icon {
+            width: 70px;
+            height: 70px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            border-radius: 22px;
+            background: var(--green-light);
+            font-size: 30px;
+        }
+
+        .empty h2 {
+            color: #173d29;
+            font-size: 21px;
+            margin: 0 0 9px;
+        }
+
+        .empty p {
+            max-width: 360px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* BOTTOM LINK */
+
+        .community-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+            padding: 22px 24px;
+            border-radius: 14px;
+            background: #eaf6ee;
+            border: 1px solid #dceee1;
+        }
+
+        .community-link h3 {
+            margin: 0 0 4px;
+            font-size: 15px;
+            color: #17472d;
+        }
+
+        .community-link p {
+            margin: 0;
+            font-size: 12px;
+            color: #617768;
+        }
+
+        .community-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 15px;
+            border-radius: 9px;
+            background: var(--green-dark);
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+
+        .community-button:hover {
+            background: var(--green);
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            padding: 24px 20px;
+            text-align: center;
+            background: white;
+            border-top: 1px solid var(--border);
+            color: #839087;
+            font-size: 11px;
+        }
+
+        .site-footer strong {
+            color: var(--green-dark);
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 16px 18px;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                width: 100%;
+                gap: 17px;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                padding: 43px 20px 49px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .main {
+                padding: 32px 15px 45px;
+            }
+
+            .announcement {
+                padding: 20px 17px;
+                border-radius: 12px;
+            }
+
+            .announcement-top {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 9px;
+            }
+
+            .announcement h3 {
+                font-size: 19px;
+            }
+
+            .announcement-message {
+                font-size: 13px;
+            }
+
+            .community-link {
+                padding: 19px;
+            }
+
+            .community-button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a class="brand" href="{{ url_for('home') }}">
+            <span class="brand-icon">B</span>
+            <span>BastiHub</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}" class="home-link">← Home</a>
+            <a href="{{ url_for('community') }}">Community</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <p class="eyebrow">Your Community, Connected</p>
+
+        <h1>Announcements &amp;<br><span>Community Updates</span></h1>
+
+        <p class="hero-description">
+            Stay informed about the latest news, important notices, and
+            updates that matter to our neighbourhood.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#latest-updates" class="hero-button primary">
+                Explore Updates ↓
+            </a>
+
+            <a href="{{ url_for('community') }}" class="hero-button secondary">
+                Visit Community →
+            </a>
+        </div>
+    </div>
+</header>
+
+<main class="main" id="latest-updates">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-label">Community Bulletin</div>
+            <h2>Latest Announcements</h2>
+            <p>Official updates from your community.</p>
+        </div>
+
+        <div class="updates-label">
+            <span class="updates-dot"></span>
+            Community Updates
+        </div>
+    </div>
+
+    {% if announcements %}
+
+        <div class="announcement-list">
+
+            {% for item in announcements %}
+
+                <article class="announcement {{ item['priority'] }}">
+
+                    <div class="announcement-top">
+                        <span class="badge">{{ item['priority'] }}</span>
+
+                        <span class="published-label">
+                            Published: {{ item['created_at'] }}
+                        </span>
+                    </div>
+
+                    <h3>{{ item['title'] }}</h3>
+
+                    <p class="announcement-message">{{ item['message'] }}</p>
+
+                    <div class="announcement-footer">
+                        <span class="footer-icon">✓</span>
+                        <span>Shared by BastiHub Community Administration</span>
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            <div class="empty-icon">📢</div>
+            <h2>No announcements yet</h2>
+            <p>
+                There are no community updates at the moment.
+                Please check back later for the latest news.
+            </p>
+        </div>
+
+    {% endif %}
+
+    <section class="community-link">
+        <div>
+            <h3>Be part of your community</h3>
+            <p>Explore community posts and stay connected with your neighbours.</p>
+        </div>
+
+        <a class="community-button" href="{{ url_for('community') }}">
+            Visit Community Feed →
+        </a>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    © 2026 <strong>BastiHub</strong> · Built for our community.
+</footer>
+
+</body>
+</html>
